@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graph Traversal Visualizer | Educational</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Vis-Network Library -->
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Control Panel (Glassmorphism Sidebar) -->
+        <aside class="control-panel panel-glass">
+            <header>
+                <h1 id="appTitle">Algorithm Visualizer</h1>
+                <p id="appSubtitle">Explore Algorithms Step-by-Step</p>
+            </header>
+
+            <div class="category-tabs">
+                <button id="tabGraph" class="tab-btn active">Graph Traversal</button>
+                <button id="tabGreedy" class="tab-btn">Greedy Strategy</button>
+                <button id="tabHeuristic" class="tab-btn">Heuristic & AI</button>
+            </div>
+            
+            <!-- Graph Traversal Section -->
+            <div id="sectionGraph" class="algo-section active">
+                <div class="input-group">
+                    <label for="edgeList">Edge List (e.g., A B)</label>
+                    <textarea id="edgeList" placeholder="A B&#10;B C&#10;A D&#10;D E" rows="5"></textarea>
+                    <div class="hint">One edge per line. Separate nodes with a space.</div>
+                </div>
+
+                <div class="button-group">
+                    <button id="btnBuild" class="btn btn-primary">Build Graph</button>
+                </div>
+
+                <div class="input-group">
+                    <label for="startNode">Start Node (Optional)</label>
+                    <input type="text" id="startNode" placeholder="e.g., A">
+                </div>
+
+                <div class="button-group traversal-btns">
+                    <button id="btnBFS" class="btn btn-secondary">Start BFS</button>
+                    <button id="btnDFS" class="btn btn-secondary">Start DFS</button>
+                </div>
+
+                <div class="button-group">
+                    <button id="btnReset" class="btn btn-outline">Reset Colors</button>
+                </div>
+            </div>
+
+            <!-- Greedy Algorithms Section -->
+            <div id="sectionGreedy" class="algo-section">
+                <div class="input-group">
+                    <label for="greedyType">Algorithm Type</label>
+                    <select id="greedyType" class="form-select">
+                        <option value="activity">Activity Selection</option>
+                        <option value="job">Job Sequencing</option>
+                        <option value="knapsack">Fractional Knapsack</option>
+                        <option value="huffman">Huffman Coding</option>
+                    </select>
+                </div>
+
+                <div id="greedyInputArea" class="input-group">
+                    <label for="greedyInput">Input Data</label>
+                    <textarea id="greedyInput" placeholder="" rows="6"></textarea>
+                    <div id="greedyHint" class="hint"></div>
+                </div>
+
+                <div id="knapsackCapacityGroup" class="input-group" style="display: none;">
+                    <label for="knapsackCapacity">Knapsack Capacity</label>
+                    <input type="number" id="knapsackCapacity" value="50" min="1">
+                </div>
+
+                <div class="button-group">
+                    <button id="btnRunGreedy" class="btn btn-primary">Run Algorithm</button>
+                </div>
+            </div>
+
+            <!-- Heuristic & AI Section -->
+            <div id="sectionHeuristic" class="algo-section">
+                <div class="input-group">
+                    <label for="heuristicType">AI Algorithm</label>
+                    <select id="heuristicType" class="form-select">
+                        <option value="hill">Hill Climbing (8-Puzzle)</option>
+                        <option value="genetic">Genetic Algorithm (Knapsack)</option>
+                    </select>
+                </div>
+
+                    <div id="gaControls" class="ga-params" style="display: none;">
+                        <div class="control-row">
+                            <div class="input-group">
+                                <label for="gaPopSize">Pop Size</label>
+                                <input type="number" id="gaPopSize" value="6" min="4" max="20">
+                            </div>
+                            <div class="input-group">
+                                <label for="gaMutation">Mutation %</label>
+                                <input type="number" id="gaMutation" value="10" min="0" max="100">
+                            </div>
+                            <div class="input-group">
+                                <label for="gaGens">Generations</label>
+                                <input type="number" id="gaGens" value="3" min="1" max="100">
+                            </div>
+                        </div>
+                        <div class="control-row" style="margin-top: 10px;">
+                            <div class="input-group" style="flex: 1;">
+                                <label for="gaTarget">Target Y</label>
+                                <input type="number" id="gaTarget" value="44.1" step="0.1">
+                            </div>
+                            <div class="input-group" style="flex: 2;">
+                                <label for="gaCoeffs">Coefficients (Space separated)</label>
+                                <input type="text" id="gaCoeffs" value="4 -2 7 5 11 1">
+                            </div>
+                        </div>
+                    </div>
+
+                <div class="input-group">
+                    <label for="heuristicInput">Heuristic Config</label>
+                    <textarea id="heuristicInput" placeholder="" rows="5"></textarea>
+                    <div id="heuristicHint" class="hint"></div>
+                </div>
+
+                <div class="button-group">
+                    <button id="btnRunHeuristic" class="btn btn-primary">Run Search</button>
+                </div>
+            </div>
+
+            <div class="controls-divider"></div>
+
+            <div class="input-group">
+                <label for="speedSlider">Animation Speed</label>
+                <div class="speed-control">
+                    <span class="speed-label">Slow</span>
+                    <input type="range" id="speedSlider" min="1" max="100" value="70">
+                    <span class="speed-label">Fast</span>
+                </div>
+            </div>
+
+            <div class="button-group" style="display: flex; gap: 10px;">
+                <button id="btnPause" class="btn btn-outline" style="flex: 2;"><i class="fas fa-pause"></i> Pause</button>
+                <button id="btnNext" class="btn btn-outline" style="flex: 1;"><i class="fas fa-step-forward"></i> Next</button>
+            </div>
+
+            <div class="log-panel">
+                <h3>Execution Steps</h3>
+                <div id="stepLog" class="step-log">
+                    <p class="empty-log">Steps will appear here during execution...</p>
+                </div>
+            </div>
+
+            <div id="statusMessage" class="status-message"></div>
+        </aside>
+
+        <!-- Main Visualization Canvas -->
+        <main class="canvas-container">
+            <div id="mynetwork"></div>
+            <div id="customVisualArea" class="custom-visual-area"></div>
+        </main>
+    </div>
+
+    <!-- Application Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
